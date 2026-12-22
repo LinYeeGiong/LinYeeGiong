@@ -1,0 +1,83 @@
+name: cards
+
+on:
+  schedule:
+    - cron: "0 20 * * *"   # 04:00 Asia/Shanghai
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/cards.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Stats card (dark)
+        uses: stats-organization/github-readme-stats-action@v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=false&border_radius=0&card_width=495&bg_color=121311&border_color=343830&title_color=ef6b54&text_color=f2f0e9&icon_color=a7be58
+          path: profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Stats card (light)
+        uses: stats-organization/github-readme-stats-action@v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=false&border_radius=0&card_width=495&bg_color=f9f7f1&border_color=c9ccc2&title_color=a83c2b&text_color=161a16&icon_color=55662a
+          path: profile/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Top languages card (dark)
+        uses: stats-organization/github-readme-stats-action@v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=7&hide_border=false&border_radius=0&card_width=495&size_weight=0.5&count_weight=0.5&bg_color=121311&border_color=343830&title_color=ef6b54&text_color=f2f0e9
+          path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Top languages card (light)
+        uses: stats-organization/github-readme-stats-action@v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=7&hide_border=false&border_radius=0&card_width=495&size_weight=0.5&count_weight=0.5&bg_color=f9f7f1&border_color=c9ccc2&title_color=a83c2b&text_color=161a16
+          path: profile/top-langs-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Streak card (dark)
+        uses: DenverCoder1/github-readme-streak-stats@v1.8.2
+        with:
+          options: user=${{ github.repository_owner }}&hide_border=false&border_radius=0&background=121311&border=343830&stroke=343830&ring=ef6b54&fire=ef6b54&currStreakNum=f2f0e9&sideNums=f2f0e9&currStreakLabel=a7be58&sideLabels=f2f0e9&dates=a5a99d&excludeDaysLabel=a5a99d
+          path: profile/streak.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Streak card (light)
+        uses: DenverCoder1/github-readme-streak-stats@v1.8.2
+        with:
+          options: user=${{ github.repository_owner }}&hide_border=false&border_radius=0&background=f9f7f1&border=c9ccc2&stroke=c9ccc2&ring=c7503d&fire=c7503d&currStreakNum=161a16&sideNums=161a16&currStreakLabel=55662a&sideLabels=161a16&dates=5f665c&excludeDaysLabel=5f665c
+          path: profile/streak-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit cards
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile
+          if git diff --cached --quiet; then
+            echo "cards unchanged"
+            exit 0
+          fi
+          git commit -m "更新 GitHub 数据卡片 [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

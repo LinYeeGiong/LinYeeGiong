@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="hero-title hero-desc" data-theme="dark">
+  <title id="hero-title">LIN YF — FIELD 00 / 05 · ACTIVE PROFILE</title>
+  <desc id="hero-desc">Terminal-styled index card on a dark hairline grid. Top band: FIELD 00 / 05 and a green ACTIVE PROFILE dot. Headline: LIN in bone white and YF in coral, set in large mono type. Tagline: RESEARCH · CODE · EVERYDAY. 厦门大学 · AI Agents · 学术写作工具 · 计算机视觉. Terminal panel reads: lin@lab ~ % whoami → lin · field 00 · active; lin@lab ~ % ls fields/ → 01 agents · 02 systems, 03 writing · 04 reading, 05 life. Footer: UTC+8 · UPDATED 2026.12 and ↗ linyeegiong.github.io.</desc>
+  <style>
+    .mono{font-family:ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}
+    .meta{font-family:ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;font-size:17px;letter-spacing:.14em}
+    .reveal{animation:reveal .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+    @keyframes reveal{from{opacity:0}to{opacity:1}}
+    .ch{animation:ch .015s linear both;animation-delay:var(--d,0s)}
+    @keyframes ch{from{opacity:0}to{opacity:1}}
+    .cur{animation:blink 1.06s step-end infinite}
+    @keyframes blink{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+    .halo{transform-box:fill-box;transform-origin:center;animation:halo 2.4s ease-out infinite}
+    @keyframes halo{0%{transform:scale(1);opacity:.55}100%{transform:scale(3);opacity:0}}
+    .swipe{transform-box:fill-box;transform-origin:left center;animation:swipe .5s cubic-bezier(.2,.8,.2,1) .45s both}
+    @keyframes swipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .g1{opacity:0;animation:glitch1 12s step-end 4s infinite}
+    .g2{opacity:0;animation:glitch2 12s step-end 4s infinite}
+    @keyframes glitch1{0%,92%{opacity:0}92.4%{opacity:.9}93%{opacity:.35}93.8%{opacity:0}100%{opacity:0}}
+    @keyframes glitch2{0%,92.2%{opacity:0}92.6%{opacity:.8}93.2%{opacity:.3}94%{opacity:0}100%{opacity:0}}
+    @media (prefers-reduced-motion: reduce){
+      .reveal,.ch,.swipe{animation:none !important}
+      .cur,.halo,.g1,.g2{animation:none !important}
+      .halo,.g1,.g2{opacity:0 !important}
+    }
+  </style>
+
+  <!-- card frame -->
+  <rect x="0.5" y="0.5" width="1279" height="419" fill="#121311" stroke="#343830" stroke-width="1"/>
+  <line x1="0.5" y1="64" x2="1279.5" y2="64" stroke="#343830" stroke-width="1"/>
+  <line x1="0.5" y1="356" x2="1279.5" y2="356" stroke="#343830" stroke-width="1"/>
+  <line x1="320" y1="64" x2="320" y2="356" stroke="#343830" stroke-width="1" opacity=".5"/>
+  <line x1="828" y1="64" x2="828" y2="356" stroke="#343830" stroke-width="1" opacity=".5"/>
+
+  <!-- top band -->
+  <text class="mono" x="72" y="42" font-size="17" letter-spacing=".14em" fill="#68bfb8">FIELD 00 / 05</text>
+  <g>
+    <circle class="halo" cx="1018" cy="36" r="4" fill="#a7be58"/>
+    <circle cx="1018" cy="36" r="4" fill="#a7be58"/>
+    <text class="mono" x="1208" y="42" font-size="17" letter-spacing=".14em" text-anchor="end" fill="#a5a99d">ACTIVE PROFILE</text>
+  </g>
+
+  <!-- headline lockup: LIN + YF (glitch ghosts are decorative, hidden from AT) -->
+  <g aria-hidden="true">
+    <text class="mono g1" x="67" y="200" font-size="112" font-weight="800" fill="#68bfb8" textLength="202" lengthAdjust="spacing">LIN</text>
+    <text class="mono g1" x="287" y="200" font-size="112" font-weight="800" fill="#68bfb8" textLength="134" lengthAdjust="spacing">YF</text>
+    <text class="mono g2" x="77" y="200" font-size="112" font-weight="800" fill="#ef6b54" textLength="202" lengthAdjust="spacing">LIN</text>
+    <text class="mono g2" x="297" y="200" font-size="112" font-weight="800" fill="#ef6b54" textLength="134" lengthAdjust="spacing">YF</text>
+  </g>
+  <text class="mono reveal" style="--d:.10s" x="72" y="200" font-size="112" font-weight="800" fill="#f2f0e9" textLength="202" lengthAdjust="spacing">LIN</text>
+  <text class="mono reveal" style="--d:.24s" x="292" y="200" font-size="112" font-weight="800" fill="#ef6b54" textLength="134" lengthAdjust="spacing">YF</text>
+  <rect class="swipe" x="72" y="222" width="96" height="3" fill="#ef6b54"/>
+
+  <text class="mono reveal" style="--d:.55s" x="72" y="266" font-size="17" letter-spacing=".18em" fill="#a5a99d">RESEARCH · CODE · EVERYDAY</text>
+  <text class="sans reveal" style="--d:.68s" x="72" y="302" font-size="20" fill="#f2f0e9" opacity=".92">厦门大学 · AI Agents · 学术写作工具 · 计算机视觉</text>
+  <g class="reveal" style="--d:1.05s"><rect x="72" y="321" width="152" height="28" fill="none" stroke="#343830"/><text class="mono" x="86" y="340" font-size="14" letter-spacing=".08em" fill="#a5a99d">AGENT SYSTEMS</text></g><g class="reveal" style="--d:1.05s"><rect x="234" y="321" width="180" height="28" fill="none" stroke="#343830"/><text class="mono" x="248" y="340" font-size="14" letter-spacing=".08em" fill="#a5a99d">ACADEMIC WRITING</text></g><g class="reveal" style="--d:1.05s"><rect x="424" y="321" width="171" height="28" fill="none" stroke="#343830"/><text class="mono" x="438" y="340" font-size="14" letter-spacing=".08em" fill="#a5a99d">COMPUTER VISION</text></g>
+
+  <!-- terminal panel -->
+  <g class="reveal" style="--d:.42s">
+    <rect x="852" y="100" width="356" height="228" fill="#1b1d1a" stroke="#343830" stroke-width="1"/>
+    <line x1="852" y1="128" x2="1208" y2="128" stroke="#343830" stroke-width="1"/>
+    <text class="mono" x="872" y="119" font-size="13" letter-spacing=".12em" fill="#a5a99d">SESSION 01</text>
+    <text class="mono" x="1188" y="119" font-size="13" letter-spacing=".12em" text-anchor="end" fill="#68bfb8">field 00</text>
+  </g>
+  <text class="mono" x="872" y="158" font-size="17" fill="#68bfb8">lin@lab ~ %</text>
+  <text class="mono cmd" x="994" y="158" font-size="17" fill="" textLength="61.2" lengthAdjust="spacing" xml:space="preserve"><tspan class="ch" style="--d:0.90s">w</tspan><tspan class="ch" style="--d:0.97s">h</tspan><tspan class="ch" style="--d:1.04s">o</tspan><tspan class="ch" style="--d:1.11s">a</tspan><tspan class="ch" style="--d:1.18s">m</tspan><tspan class="ch" style="--d:1.25s">i</tspan></text>
+  <text class="mono reveal" style="--d:1.48s" x="872" y="188" font-size="17" fill="#a5a99d">lin · field 00 · <tspan fill="#a7be58">active</tspan></text>
+  <text class="mono" x="872" y="224" font-size="17" fill="#68bfb8">lin@lab ~ %</text>
+  <text class="mono cmd" x="994" y="224" font-size="17" fill="" textLength="102.0" lengthAdjust="spacing" xml:space="preserve"><tspan class="ch" style="--d:2.00s">l</tspan><tspan class="ch" style="--d:2.07s">s</tspan><tspan class="ch" style="--d:2.14s">&#160;</tspan><tspan class="ch" style="--d:2.21s">f</tspan><tspan class="ch" style="--d:2.28s">i</tspan><tspan class="ch" style="--d:2.35s">e</tspan><tspan class="ch" style="--d:2.42s">l</tspan><tspan class="ch" style="--d:2.49s">d</tspan><tspan class="ch" style="--d:2.56s">s</tspan><tspan class="ch" style="--d:2.63s">/</tspan></text>
+  <text class="mono reveal" style="--d:2.95s" x="872" y="254" font-size="17" letter-spacing="0"><tspan fill="#68bfb8">01</tspan><tspan fill="#a5a99d"> agents · 02 systems</tspan></text>
+  <text class="mono reveal" style="--d:3.08s" x="872" y="280" font-size="17" letter-spacing="0"><tspan fill="#68bfb8">03</tspan><tspan fill="#a5a99d"> writing · 04 reading</tspan></text>
+  <text class="mono reveal" style="--d:3.21s" x="872" y="306" font-size="17" letter-spacing="0"><tspan fill="#68bfb8">05</tspan><tspan fill="#a5a99d"> life</tspan></text>
+  <rect class="cur" x="950" y="291" width="10" height="18" fill="#f2f0e9"/>
+
+  <!-- bottom band -->
+  <text class="mono reveal" style="--d:.78s" x="72" y="392" font-size="15" letter-spacing=".14em" fill="#a5a99d">UTC+8 · UPDATED 2026.12</text>
+  <text class="mono reveal" style="--d:.86s" x="1208" y="392" font-size="15" letter-spacing=".04em" text-anchor="end" fill="#ef6b54">↗ linyeegiong.github.io</text>
+</svg>
