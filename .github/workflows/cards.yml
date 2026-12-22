@@ -73,11 +73,15 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Sync to the latest remote head while keeping the freshly generated
+          # files in the worktree, so a queued run never conflicts with a card
+          # commit pushed by an earlier run.
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --mixed FETCH_HEAD
           git add profile
           if git diff --cached --quiet; then
             echo "cards unchanged"
             exit 0
           fi
           git commit -m "更新 GitHub 数据卡片 [skip ci]"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
